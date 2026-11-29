@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رمضان مكمّل — نزّل التطبيق</title>
+<meta name="description" content="رمضان يبدأ، وإنت تكمّل. ببلاش على أندرويد وآيفون.">
+<meta property="og:title" content="رمضان مكمّل">
+<meta property="og:description" content="رمضان يبدأ، وإنت تكمّل. ببلاش على أندرويد وآيفون.">
+<meta property="og:image" content="https://mohamedmagdy97.github.io/ramadan-privacy/app/share.jpg">
+<meta property="og:url" content="https://mohamedmagdy97.github.io/ramadan-privacy/get/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../app/icon.png">
+<!-- One link for every post: iPhone/iPad → App Store, Android → Google Play,
+     anything else → the page with both buttons. `?s=fb` (ig, tt, wa, yt…)
+     tags the source for Google Play's install stats; nothing is stored here. -->
+<script>
+(function () {
+  var IOS = 'https://apps.apple.com/app/id6832929325';
+  var PLAY = 'https://play.google.com/store/apps/details?id=com.megtech.ramadanmkaml';
+  var BOTH = '../app/';
+  var ua = navigator.userAgent || '';
+  var s = (new URLSearchParams(location.search).get('s') || 'link').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var android = /Android/i.test(ua);
+  var to = ios ? IOS
+    : android ? PLAY + '&referrer=' + encodeURIComponent('utm_source=' + s + '&utm_medium=social&utm_campaign=get')
+    : BOTH;
+  location.replace(to);
+})();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F1B2D;color:#F4EDE1;
+       font:16px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  a{display:block;margin:10px auto;max-width:280px;padding:14px;border-radius:14px;background:#D9A441;color:#0F1B2D;font-weight:700;text-decoration:none}
+  img{width:88px;height:88px;border-radius:22px}
+</style>
+</head>
+<body>
+<main>
+  <img src="../app/icon.png" alt="">
+  <h1 style="margin:12px 0 4px;font-size:24px">رمضان مكمّل</h1>
+  <p style="margin:0 0 16px;color:#B9C2D0">بنفتحلك المتجر…</p>
+  <a href="https://play.google.com/store/apps/details?id=com.megtech.ramadanmkaml">نزّله من Google Play</a>
+  <a href="https://apps.apple.com/app/id6832929325">نزّله من App Store</a>
+</main>
+</body>
+</html>
