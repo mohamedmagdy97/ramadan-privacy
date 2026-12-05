@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>انضم للدايرة — رمضان مكمّل</title>
+<meta property="og:title" content="انضم لدايرتي في رمضان مكمّل">
+<meta property="og:description" content="دايرة صغيرة من العيلة والصحاب: ختمة مع بعض وتذكير لطيف، وعبادة كل واحد بينه وبين ربنا.">
+<style>
+  :root { --bg:#F3E6D3; --surface:#FBF4EA; --text:#3B2A20; --muted:#5C4636; --accent:#A4501A; --onAccent:#FFF8EE; --line:#E2CDB0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0F1B2D; --surface:#1A2A42; --text:#F4EDE1; --muted:#B9C2D0; --accent:#D9A441; --onAccent:#0F1B2D; --line:#2C4061; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.8 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:40px 16px 48px; text-align:center; }
+  h1 { font-size:26px; margin:0 0 8px; }
+  p { margin:0 0 16px; color:var(--muted); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px; margin:24px 0; }
+  .code { direction:ltr; font-size:34px; font-weight:700; letter-spacing:8px; color:var(--text); margin:4px 0 12px; }
+  .btn { display:block; width:100%; padding:14px 16px; border-radius:14px; border:0; font:inherit; font-weight:700;
+         text-decoration:none; cursor:pointer; margin:10px 0 0; }
+  .primary { background:var(--accent); color:var(--onAccent); }
+  .ghost { background:transparent; color:var(--accent); border:1px solid var(--line); }
+  .stores { display:flex; gap:10px; margin-top:10px; }
+  .stores a { flex:1; }
+  .steps { text-align:right; margin:0; padding-inline-start:20px; color:var(--muted); }
+  .hidden { display:none; }
+  .maker { margin-top:32px; font-size:14px; color:var(--muted); }
+  .maker img { display:block; width:140px; height:auto; margin:8px auto 0; }
+  @media (prefers-color-scheme: dark) { .maker .light { display:none; } }
+  @media (prefers-color-scheme: light), (prefers-color-scheme: no-preference) { .maker .dark { display:none; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>انضم للدايرة</h1>
+  <p>دايرة صغيرة من العيلة والصحاب: ختمة مع بعض وتذكير لطيف، وعبادة كل واحد بينه وبين ربنا.</p>
+
+  <div class="card" id="withCode">
+    <p>كود الدعوة</p>
+    <div class="code" id="code"></div>
+    <a class="btn primary" id="open" href="#">افتح في التطبيق</a>
+    <button class="btn ghost" id="copy" type="button">انسخ الكود</button>
+  </div>
+
+  <div class="card">
+    <p><strong>لسه معندكش التطبيق؟</strong></p>
+    <ol class="steps">
+      <li>نزّل «رمضان مكمّل» (ببلاش).</li>
+      <li>افتح «الدايرة» ← «انضم».</li>
+      <li id="stepCode">اكتب الكود اللي فوق.</li>
+    </ol>
+    <div class="stores">
+      <a class="btn ghost" href="https://apps.apple.com/app/id6832929325">App Store</a>
+      <a class="btn ghost" href="https://play.google.com/store/apps/details?id=com.megtech.ramadanmkaml">Google Play</a>
+    </div>
+  </div>
+
+  <div class="maker">من
+    <img class="light" src="../app/megtech_on_light.svg" alt="MegTech">
+    <img class="dark" src="../app/megtech_on_dark.svg" alt="MegTech">
+  </div>
+</main>
+<script>
+  // Only a valid invite code is shown or passed on (the alphabet the app and the rules use).
+  var raw = (new URLSearchParams(location.search).get('c') || '').toUpperCase().replace(/\s/g, '');
+  var code = /^[A-HJ-NP-Z2-9]{6}$/.test(raw) ? raw : null;
+  if (code) {
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'mokammel://join/' + code;
+    document.getElementById('copy').addEventListener('click', function () {
+      var b = this;
+      var done = function () { b.textContent = 'اتنسخ ✓'; };
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+    });
+  } else {
+    document.getElementById('withCode').classList.add('hidden');
+    document.getElementById('stepCode').textContent = 'اكتب الكود اللي وصلك.';
+  }
+</script>
+</body>
+</html>
