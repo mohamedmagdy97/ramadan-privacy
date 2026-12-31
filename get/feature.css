@@ -1,0 +1,29 @@
+@font-face { font-family:"Aref Ruqaa"; src:url("../app/aref-ruqaa.ttf") format("truetype"); font-weight:700; font-display:swap; }
+/* Colours: the app's own look «نقاء» (design/tokens.json). */
+* { box-sizing:border-box; }
+body { margin:0; background:#FFFFFF linear-gradient(#DCEBFB, #FFFFFF 420px) no-repeat; color:#16202A;
+       font:17px/1.8 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+main { max-width:440px; margin:0 auto; padding:24px 16px 40px; text-align:center; }
+.app { display:flex; align-items:center; justify-content:center; gap:10px; margin:0 0 12px; font-weight:700; }
+.app img { border-radius:9px; }
+h1 { font-family:"Aref Ruqaa", serif; font-size:42px; line-height:1.35; margin:0; }
+.line { margin:4px 0 20px; font-size:19px; color:#56616D; }
+.stores { display:flex; flex-direction:column; gap:12px; }
+.btn { display:flex; align-items:center; justify-content:center; min-height:56px; text-decoration:none;
+       font-weight:700; font-size:18px; background:#0F7C6E; color:#FFFFFF;
+       clip-path:polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.btn[hidden] { display:none; }
+.free { margin:8px 0 0; font-size:15px; color:#56616D; }
+ul { list-style:none; margin:20px 0 0; padding:0; text-align:start; }
+li { padding:10px 0; border-bottom:2px dotted #C9D5E2; }
+li:last-child { border-bottom:0; }
+.phone { display:block; width:min(300px, 78vw); height:auto; margin:20px auto 0;
+         border:8px solid #16202A; border-radius:38px; }
+.more a { color:#0E7366; }
+@media (min-width:860px) {
+  main { max-width:900px; display:grid; grid-template-columns:1fr 320px; column-gap:56px; text-align:start; padding-top:64px; }
+  .words { align-self:end; }
+  .app { justify-content:flex-start; }
+  .phone { margin:0; width:320px; grid-column:2; grid-row:1 / span 2; }
+  .facts { grid-column:1; }
+}
